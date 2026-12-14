@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "1.0",
+  "examId": "demo-mixed-2026-01",
+  "title": "综合答题卡原型卷 · 听力 / 阅读 / 填空 / 数学演算",
+  "subtitle": "协议 v1.0 验证卷 · 共 4 部分 8 题 · 满分 22 分（客观/填空 18 分 + 演算简答 4 分）",
+  "subject": "general",
+  "createdAt": "2026-12-14T19:25:00+08:00",
+  "source": {
+    "origin": "OpenBot Web 答题卡协议 v1.0 内置样卷",
+    "answerKeyVerifiedBy": ["协议内置校验样例"]
+  },
+  "examRules": [
+    "作答期只记录选择、填空、标疑与手写笔迹，不提示对错也不泄露解析。",
+    "听力部分在作答期隐藏原文且默认限制播放 1 遍；交卷后自动解锁全文与时间戳定位，可无限次精听。",
+    "平板与触控笔支持「卷面圈画（仅手写笔防误触）」与「草稿演算板」；填空与简答题支持键盘/系统手写转文字或保留手写草稿回传 Agent。"
+  ],
+  "timeLimitSec": 900,
+  "gradingPolicy": {
+    "revealMode": "after_submit",
+    "partialCreditMultiChoice": true,
+    "blankDefaultNormalize": {
+      "trim": true,
+      "caseInsensitive": true,
+      "collapseSpaces": true,
+      "fullWidthToHalfWidth": true
+    }
+  },
+  "errorCauseOptions": [
+    "词不认识",
+    "听出没跟上",
+    "走神漏听",
+    "听到原词就选",
+    "审题不清",
+    "概念混淆",
+    "计算失误",
+    "时间不够"
+  ],
+  "materials": [
+    {
+      "id": "mat-listening-1",
+      "kind": "listening",
+      "title": "Listening Passage · North Campus Library Orientation",
+      "instructions": "共 2 题（第 1–2 题）。建议先用 20 秒扫读选项，再点击播放音频。作答期仅播 1 遍，听力原文将在交卷后解锁。",
+      "hideTextUntilSubmit": true,
+      "audio": {
+        "src": "/media/sample-listening.wav",
+        "durationSec": 43.7,
+        "maxPlays": 1,
+        "label": "北校区图书馆迎新广播（43.7 秒）"
+      },
+      "blocks": [
+        {
+          "blockId": "l-p1",
+          "label": "广播全文",
+          "speaker": "Librarian",
+          "startSec": 0.0,
+          "endSec": 43.7,
+          "sentences": [
+            {
+              "anchorId": "mat-listening-1-p1-s1",
+              "text": "Good morning, everyone, and welcome to the North Campus Library orientation.",
+              "startSec": 0.0,
+              "endSec": 6.22
+            },
+            {
+              "anchorId": "mat-listening-1-p1-s2",
+              "text": "Starting next Monday, the reading rooms on the third floor will stay open until eleven p.m., two hours later than before.",
+              "startSec": 6.67,
+              "endSec": 15.23
+            },
+            {
+              "anchorId": "mat-listening-1-p1-s3",
+              "text": "Please note that while bottled water is allowed in study zones, hot drinks and snacks remain restricted to the ground-floor cafe.",
+              "startSec": 15.68,
+              "endSec": 24.63
+            },
+            {
+              "anchorId": "mat-listening-1-p1-s4",
+              "text": "If you need a quiet seminar room for group work, you can reserve one online up to forty-eight hours in advance, not at the front desk.",
+              "startSec": 25.08,
+              "endSec": 34.38
+            },
+            {
+              "anchorId": "mat-listening-1-p1-s5",
+              "text": "Finally, returning overdue books this week will incur no fine because the self-check kiosks are undergoing a software upgrade.",
+              "startSec": 34.83,
+              "endSec": 43.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mat-reading-1",
+      "kind": "reading",
+      "title": "Reading Passage · Micro-Forests in Dense Cities",
+      "instructions": "共 4 题（第 3–6 题）。可在上方工具栏开启「笔划圈画」直接在原文划线标注关键词，交卷后支持一键原文定位。",
+      "hideTextUntilSubmit": false,
+      "blocks": [
+        {
+          "blockId": "r-p1",
+          "label": "Paragraph 1",
+          "sentences": [
+            {
+              "anchorId": "mat-reading-1-p1-s1",
+              "text": "Over the past decade, urban planners from Rotterdam to Kyoto have planted hundreds of 'Miyawaki' micro-forests: dense patches of native trees squeezed into spaces no larger than a tennis court."
+            },
+            {
+              "anchorId": "mat-reading-1-p1-s2",
+              "text": "Unlike conventional parks that rely on manicured lawns and widely spaced ornamental species, micro-forests pack three to four native saplings into every square meter."
+            }
+          ]
+        },
+        {
+          "blockId": "r-p2",
+          "label": "Paragraph 2",
+          "sentences": [
+            {
+              "anchorId": "mat-reading-1-p2-s1",
+              "text": "Because the young trees compete closely for sunlight from the start, they grow markedly faster than solitary street trees and establish a shaded canopy within three years."
+            },
+            {
+              "anchorId": "mat-reading-1-p2-s2",
+              "text": "Field measurements in twelve European neighborhoods found that summer surface temperatures inside these pockets averaged 2.6 degrees Celsius lower than on adjacent asphalt sidewalks, while stormwater absorption rose sharply during brief cloudbursts."
+            }
+          ]
+        },
+        {
+          "blockId": "r-p3",
+          "label": "Paragraph 3",
+          "sentences": [
+            {
+              "anchorId": "mat-reading-1-p3-s1",
+              "text": "Critics initially worried that cramped roots would stall long-term growth or require costly pruning."
+            },
+            {
+              "anchorId": "mat-reading-1-p3-s2",
+              "text": "Yet long-running plots show that after the first two years of watering and weeding, the layered soil microbiome becomes largely self-sustaining, cutting municipal maintenance expenses rather than raising them."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-listening",
+      "title": "第一部分 · 英语听力",
+      "description": "单选 2 题，每题 2 分（作答期隐藏原文，交卷后支持一键跳转音频秒数）",
+      "defaultScore": 2,
+      "questions": [
+        {
+          "id": "q1",
+          "number": 1,
+          "type": "single_choice",
+          "score": 2,
+          "materialId": "mat-listening-1",
+          "stem": "According to the announcement, what is the new closing time for the third-floor reading rooms?",
+          "options": [
+            { "key": "A", "text": "9:00 p.m." },
+            { "key": "B", "text": "10:00 p.m." },
+            { "key": "C", "text": "11:00 p.m." },
+            { "key": "D", "text": "Midnight" }
+          ],
+          "answer": {
+            "value": "C",
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "定位时间变化信息：新闭馆时间为晚上 11 点（eleven p.m.）。",
+            "detail": "广播第 2 句明确提到，从下周一开始三楼阅览室将开放至晚上 11 点，比以前晚两小时（说明以前是 9 点，新时间是 11 点）。",
+            "distractors": {
+              "A": "9:00 p.m. 是根据“比之前晚两小时”反推的原闭馆时间，属于新旧信息混淆干扰项。",
+              "B": "10:00 p.m. 原文未提及，属于邻近数字干扰。",
+              "D": "Midnight（午夜 12 点）过度夸大延长时长。"
+            },
+            "knowledgeTags": ["听力细节定位", "数字与时间信息"],
+            "evidence": [
+              {
+                "materialId": "mat-listening-1",
+                "anchorIds": ["mat-listening-1-p1-s2"],
+                "quote": "the reading rooms on the third floor will stay open until eleven p.m., two hours later than before.",
+                "timeRangeSec": [6.67, 15.23],
+                "note": "直接给出新闭馆时间 eleven p.m."
+              }
+            ]
+          }
+        },
+        {
+          "id": "q2",
+          "number": 2,
+          "type": "single_choice",
+          "score": 2,
+          "materialId": "mat-listening-1",
+          "stem": "How should students book a group seminar room?",
+          "options": [
+            { "key": "A", "text": "By signing up at the front desk" },
+            { "key": "B", "text": "By reserving online up to two days ahead" },
+            { "key": "C", "text": "By emailing the library director" },
+            { "key": "D", "text": "By using the self-check kiosks on the ground floor" }
+          ],
+          "answer": {
+            "value": "B",
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "考查同义改写与否定排除：forty-eight hours in advance = two days ahead，且明确排除了前台预约。",
+            "detail": "广播第 4 句说明小组研讨室最多可提前 48 小时（即两天）在线预约，同时用 not at the front desk 直接否定了 A 选项。",
+            "distractors": {
+              "A": "原词陷阱：音频读到了 front desk，但前面带否定词 not at the front desk。",
+              "C": "无中生有：未提及联系馆长发邮件。",
+              "D": "张冠李戴：把第 3 句的 ground-floor 和第 5 句的 self-check kiosks 拼在一起。"
+            },
+            "knowledgeTags": ["同义替换", "否定信号词", "原词陷阱识别"],
+            "evidence": [
+              {
+                "materialId": "mat-listening-1",
+                "anchorIds": ["mat-listening-1-p1-s4"],
+                "quote": "you can reserve one online up to forty-eight hours in advance, not at the front desk.",
+                "timeRangeSec": [25.08, 34.38],
+                "note": "48 hours 改写为 two days；注意结尾的 not 否定前台"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-reading",
+      "title": "第二部分 · 英语阅读理解",
+      "description": "单选 1 题（2 分）+ 多选 1 题（3 分，漏选且无错选得半分）",
+      "defaultScore": 2,
+      "questions": [
+        {
+          "id": "q3",
+          "number": 3,
+          "type": "single_choice",
+          "score": 2,
+          "materialId": "mat-reading-1",
+          "stem": "What distinguishes Miyawaki micro-forests from conventional urban parks?",
+          "options": [
+            { "key": "A", "text": "They require expansive land outside city centers." },
+            { "key": "B", "text": "They plant native saplings densely in compact plots." },
+            { "key": "C", "text": "They depend on wide ornamental lawns for cooling." },
+            { "key": "D", "text": "They avoid canopy shade to boost ground warmth." }
+          ],
+          "answer": {
+            "value": "B",
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "对比关系定位：与传统公园不同，微型森林在小地块里高密度种植本土树苗。",
+            "detail": "第 1 段两句指出，微型森林占地不超过一个网球场（compact plots），并以 Unlike conventional parks 引出对比：每平方米密植 3 到 4 棵本土树苗（native saplings densely）。",
+            "distractors": {
+              "A": "与原文相反：原文强调挤进不超过网球场的紧凑空间（no larger than a tennis court）。",
+              "C": "主客颠倒：草坪和宽间距观赏植物是传统公园的做法，不是微型森林。",
+              "D": "与第 2 段相反：微型森林三年内形成树冠遮阴以降温。"
+            },
+            "knowledgeTags": ["阅读细节对比", "同义替换"],
+            "evidence": [
+              {
+                "materialId": "mat-reading-1",
+                "anchorIds": ["mat-reading-1-p1-s1", "mat-reading-1-p1-s2"],
+                "quote": "squeezed into spaces no larger than a tennis court... pack three to four native saplings into every square meter.",
+                "note": "Unlike 句型直接构成与传统公园的差异"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q4",
+          "number": 4,
+          "type": "multiple_choice",
+          "score": 3,
+          "materialId": "mat-reading-1",
+          "stem": "【多选】Which TWO benefits of micro-forests are explicitly supported by the passage?",
+          "options": [
+            { "key": "A", "text": "Lowering nearby summer surface temperatures" },
+            { "key": "B", "text": "Improving stormwater absorption during sudden rain" },
+            { "key": "C", "text": "Eliminating the need for watering in the very first year" },
+            { "key": "D", "text": "Reducing highway traffic noise by half" }
+          ],
+          "answer": {
+            "values": ["A", "B"],
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "第 2 段末句明确列举两项实测收益：夏季地表降温 2.6°C 与暴雨时雨水吸收显著提升。",
+            "detail": "A 对应 averaged 2.6 degrees Celsius lower；B 对应 stormwater absorption rose sharply during brief cloudbursts（brief cloudbursts = sudden rain）。",
+            "distractors": {
+              "C": "细节篡改：第 3 段明确说明头两年仍需浇水和除草（after the first two years of watering and weeding），并非第一年就免浇水。",
+              "D": "无中生有：全文未提及高速交通噪声数据。"
+            },
+            "knowledgeTags": ["多选证据核验", "事实与推论辨析"],
+            "evidence": [
+              {
+                "materialId": "mat-reading-1",
+                "anchorIds": ["mat-reading-1-p2-s2"],
+                "quote": "summer surface temperatures inside these pockets averaged 2.6 degrees Celsius lower... while stormwater absorption rose sharply during brief cloudbursts.",
+                "note": "同一句并列给出 A、B 两项实测益处"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-judge-blank",
+      "title": "第三部分 · 判断与填空",
+      "description": "判断 1 题（2 分）+ 双空填空 1 题（4 分，支持键盘/手写转文字或保留手写草稿）",
+      "defaultScore": 2,
+      "questions": [
+        {
+          "id": "q5",
+          "number": 5,
+          "type": "true_false",
+          "score": 2,
+          "materialId": "mat-reading-1",
+          "stem": "判断正误：根据阅读材料第 3 段，微型森林在种下后的头两年不需要人工浇水或除草即可完全自持。",
+          "options": [
+            { "key": "T", "text": "正确（True）" },
+            { "key": "F", "text": "错误（False）" }
+          ],
+          "answer": {
+            "value": "F",
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "说法错误。头两年需要浇水和除草，两年之后才基本进入自持状态。",
+            "detail": "第 3 段第 2 句写明 after the first two years of watering and weeding, the layered soil microbiome becomes largely self-sustaining，题干把“两年后”偷换成了“头两年不需要”。",
+            "distractors": {
+              "T": "注意时间状语 after the first two years，不能忽略前置维护期。"
+            },
+            "knowledgeTags": ["时间状语辨析", "阅读是非判断"],
+            "evidence": [
+              {
+                "materialId": "mat-reading-1",
+                "anchorIds": ["mat-reading-1-p3-s2"],
+                "quote": "after the first two years of watering and weeding, the layered soil microbiome becomes largely self-sustaining",
+                "note": "明确存在头两年的浇水与除草期"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q6",
+          "number": 6,
+          "type": "fill_blank",
+          "score": 4,
+          "materialId": "mat-reading-1",
+          "stem": "根据阅读材料补全中文摘要：\n微型森林每平方米通常密植 {{blank:0}} 棵原生树苗；欧洲 12 个社区的实地测量表明，其夏季地表温度平均比邻近沥青人行道低 {{blank:1}} 摄氏度。",
+          "blanks": [
+            {
+              "index": 0,
+              "label": "第 1 空（树苗数量）",
+              "placeholder": "例如 3-4 或 三到四",
+              "inputMode": "text",
+              "accept": ["3-4", "3~4", "3至4", "3到4", "三到四", "三至四", "three to four", "3 to 4"]
+            },
+            {
+              "index": 1,
+              "label": "第 2 空（温差数值）",
+              "placeholder": "输入数字，如 2.6",
+              "inputMode": "decimal",
+              "accept": ["2.6", "2.6℃", "2.6度"],
+              "numericTolerance": 0.01
+            }
+          ],
+          "allowHandwritingDraft": true,
+          "answer": {
+            "blanks": [
+              ["3-4", "3~4", "3至4", "3到4", "三到四", "三至四", "three to four"],
+              ["2.6"]
+            ],
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "信息提取：每平方米 3–4 棵原生树苗；夏季地表温度平均低 2.6 摄氏度。",
+            "detail": "第 1 空来自第 1 段第 2 句 three to four native saplings into every square meter；第 2 空来自第 2 段第 2 句 averaged 2.6 degrees Celsius lower。",
+            "knowledgeTags": ["精准信息填空", "数字提取"],
+            "evidence": [
+              {
+                "materialId": "mat-reading-1",
+                "anchorIds": ["mat-reading-1-p1-s2", "mat-reading-1-p2-s2"],
+                "quote": "three to four native saplings into every square meter / averaged 2.6 degrees Celsius lower",
+                "note": "分别对应第 1 段末句与第 2 段末句"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-math-essay",
+      "title": "第四部分 · 数学演算与简答",
+      "description": "矢量几何填空 1 题（3 分）+ 推导简答 1 题（4 分，支持草稿演算与采分点自评）",
+      "defaultScore": 3,
+      "questions": [
+        {
+          "id": "q7",
+          "number": 7,
+          "type": "fill_blank",
+          "score": 3,
+          "materialId": null,
+          "stem": "如图，在直角三角形 ABC 中，∠C = 90°，AC = 6，BC = 8，CD 是斜边 AB 上的高。则斜边 AB = {{blank:0}}，高 CD = {{blank:1}}（填小数或最简分数均可，可在下方或右上草稿板演算）。",
+          "figure": {
+            "id": "fig-right-triangle",
+            "caption": "直角三角形 ABC 示意图（矢量高清，可直接用触控笔在图上标边长）",
+            "alt": "直角三角形 ABC，直角在 C，AC=6，BC=8，斜边 AB 上的高为 CD",
+            "svg": "<svg viewBox='0 0 360 210' width='360' height='210' xmlns='http://www.w3.org/2000/svg'><polygon points='45,170 315,170 142.2,40.4' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linejoin='round'/><line x1='142.2' y1='40.4' x2='142.2' y2='170' stroke='#1F5FA8' stroke-width='2' stroke-dasharray='6 4'/><polyline points='142.2,154 158.2,154 158.2,170' fill='none' stroke='#1F5FA8' stroke-width='1.8'/><polyline points='132.6,53.2 145.4,62.8 155,50' fill='none' stroke='currentColor' stroke-width='1.6'/><circle cx='45' cy='170' r='3.5' fill='currentColor'/><circle cx='315' cy='170' r='3.5' fill='currentColor'/><circle cx='142.2' cy='40.4' r='3.5' fill='currentColor'/><circle cx='142.2' cy='170' r='3.5' fill='#1F5FA8'/><text x='30' y='186' font-size='15' font-weight='600' fill='currentColor'>A</text><text x='320' y='186' font-size='15' font-weight='600' fill='currentColor'>B</text><text x='136' y='28' font-size='15' font-weight='600' fill='currentColor'>C</text><text x='137' y='190' font-size='15' font-weight='600' fill='#1F5FA8'>D</text><text x='72' y='96' font-size='14' fill='currentColor'>6</text><text x='236' y='96' font-size='14' fill='currentColor'>8</text><text x='150' y='118' font-size='14' fill='#1F5FA8'>h = ?</text></svg>"
+          },
+          "blanks": [
+            {
+              "index": 0,
+              "label": "斜边 AB",
+              "placeholder": "如 10",
+              "inputMode": "decimal",
+              "accept": ["10", "10.0"],
+              "numericTolerance": 0.001
+            },
+            {
+              "index": 1,
+              "label": "高 CD",
+              "placeholder": "如 4.8 或 24/5",
+              "inputMode": "text",
+              "accept": ["4.8", "4.80", "24/5"],
+              "numericTolerance": 0.001
+            }
+          ],
+          "allowHandwritingDraft": true,
+          "answer": {
+            "blanks": [["10"], ["4.8", "24/5"]],
+            "autoGradable": true
+          },
+          "analysis": {
+            "summary": "勾股定理求斜边 AB = 10，再用等面积法求高 CD = (6 × 8) / 10 = 4.8（或 24/5）。",
+            "detail": "第一步：由勾股定理 AB = √(6² + 8²) = √100 = 10。\n第二步：直角三角形面积 S = 1/2 × AC × BC = 1/2 × AB × CD，代入得 6 × 8 = 10 × CD，解得 CD = 48 / 10 = 4.8（即 24/5）。",
+            "knowledgeTags": ["勾股定理", "等面积法", "平面几何计算"]
+          }
+        },
+        {
+          "id": "q8",
+          "number": 8,
+          "type": "short_answer",
+          "score": 4,
+          "materialId": null,
+          "stem": "推导与复盘：请写出直角三角形斜边上的高满足 CD = (AC × BC) / AB 的证明思路（可用等面积法或相似三角形），并顺手记录一条你刚才做题时的卡点。支持文字作答，或直接用触控笔在下方手写推导留稿。",
+          "allowHandwritingDraft": true,
+          "answer": {
+            "autoGradable": false,
+            "referenceText": "【等面积法】在 Rt△ABC 中，∠C = 90°，三角形面积既可表示为 S = (1/2)·AC·BC，又可以斜边 AB 为底、CD 为高表示为 S = (1/2)·AB·CD。因此 (1/2)·AC·BC = (1/2)·AB·CD，两边同乘 2 后除以 AB，即得 CD = (AC·BC) / AB。\n【相似法】由 ∠A = ∠A 且 ∠ADC = ∠ACB = 90°，得 △ACD ∽ △ABC，于是 CD / BC = AC / AB，整理即得 CD = (AC·BC) / AB。",
+            "rubricPoints": [
+              { "id": "r1", "text": "给出等面积表达式 (1/2)·AC·BC = (1/2)·AB·CD，或证明 △ACD ∽ △ABC", "points": 2 },
+              { "id": "r2", "text": "代数整理正确得出 CD = (AC × BC) / AB", "points": 1 },
+              { "id": "r3", "text": "写出一条具体的做题卡点或复盘记录", "points": 1 }
+            ]
+          },
+          "analysis": {
+            "summary": "主观演算题在交卷后展示参考解答与采分点；你可以直接勾选采分点自评，或把文字与手写草稿图一键回传 Agent 批阅。",
+            "detail": "等面积法是求直角三角形斜边高最快的方法，避免先算投影线段 AD/BD 的额外步骤；在复杂题中可与射影定理 CD² = AD·BD 配合使用。",
+            "knowledgeTags": ["等面积法推导", "相似三角形", "主观演算复盘"]
+          }
+        }
+      ]
+    }
+  ]
+}

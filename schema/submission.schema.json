@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbot.local/schemas/submission.v1.schema.json",
+  "title": "OpenBot Exam Submission & Agent Review Payload v1.0",
+  "description": "交卷后生成的结构化作答结果与错题摘要协议，用于一键回传给 Agent（错题讲评 Skill）直接批改、归因与安排下一轮练习。",
+  "type": "object",
+  "required": ["schemaVersion", "examId", "examTitle", "submittedAt", "scoreSummary", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "examId": { "type": "string" },
+    "examTitle": { "type": "string" },
+    "subject": { "type": "string" },
+    "submittedAt": { "type": "string", "description": "ISO 8601 交卷时间" },
+    "elapsedSec": { "type": "integer", "minimum": 0 },
+    "client": {
+      "type": "object",
+      "properties": {
+        "viewport": { "type": "string" },
+        "stylusUsed": { "type": "boolean" },
+        "overlayStrokeCount": { "type": "integer", "minimum": 0 },
+        "scratchpadStrokeCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "scoreSummary": {
+      "type": "object",
+      "required": ["earned", "maxAutoScore", "maxTotalScore", "accuracyPercent", "counts"],
+      "properties": {
+        "earned": { "type": "number" },
+        "selfGradedManualScore": { "type": "number" },
+        "maxAutoScore": { "type": "number" },
+        "maxTotalScore": { "type": "number" },
+        "pendingManualScore": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "counts": {
+          "type": "object",
+          "required": ["total", "answered", "unanswered", "correct", "partial", "wrong", "manualPending", "flagged"],
+          "properties": {
+            "total": { "type": "integer" },
+            "answered": { "type": "integer" },
+            "unanswered": { "type": "integer" },
+            "correct": { "type": "integer" },
+            "partial": { "type": "integer" },
+            "wrong": { "type": "integer" },
+            "manualPending": { "type": "integer" },
+            "flagged": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "sectionStats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sectionId", "title", "earned", "maxScore", "wrongCount"],
+        "properties": {
+          "sectionId": { "type": "string" },
+          "title": { "type": "string" },
+          "earned": { "type": "number" },
+          "maxScore": { "type": "number" },
+          "wrongCount": { "type": "integer" }
+        }
+      }
+    },
+    "knowledgeWeakness": {
+      "type": "array",
+      "description": "按知识点汇总的错题/丢分统计，便于 Agent 直接制定复训计划",
+      "items": {
+        "type": "object",
+        "required": ["tag", "wrongQuestions", "totalQuestions"],
+        "properties": {
+          "tag": { "type": "string" },
+          "wrongQuestions": { "type": "array", "items": { "type": ["integer", "string"] } },
+          "totalQuestions": { "type": "integer" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["questionId", "number", "type", "status", "earnedScore", "maxScore", "userAnswer", "correctAnswer"],
+        "properties": {
+          "questionId": { "type": "string" },
+          "number": { "type": ["integer", "string"] },
+          "sectionId": { "type": "string" },
+          "type": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["correct", "partial", "wrong", "unanswered", "manual_pending", "manual_graded"]
+          },
+          "earnedScore": { "type": "number" },
+          "maxScore": { "type": "number" },
+          "userAnswer": {},
+          "correctAnswer": {},
+          "blankResults": {
+            "type": "array",
+            "items": { "type": "boolean" }
+          },
+          "rubricCheckedIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "flagged": { "type": "boolean" },
+          "eliminatedOptions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "errorCauses": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "userNote": { "type": "string" },
+          "knowledgeTags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "evidenceAnchors": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "hasHandwritingDraft": { "type": "boolean" },
+          "handwritingDraftPngPath": { "type": ["string", "null"] },
+          "handwritingDraftDataUrl": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "markdownSummary": {
+      "type": "string",
+      "description": "面向 Agent 与人工阅读的精简 Markdown 错题与作答摘要"
+    }
+  }
+}

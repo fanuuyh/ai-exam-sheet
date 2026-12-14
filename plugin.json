@@ -1,0 +1,5 @@
+{
+  "name": "exam-sheet",
+  "version": "1.1.0",
+  "description": "Portable local interactive exam sheet with MCP server, CLI, AI Skill, PWA tablet support, stylus handwriting drafts, and automated review loop."
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="互动答题卡">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f66b5"/>
+      <stop offset="100%" stop-color="#13478a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="114" y="94" width="284" height="340" rx="30" fill="#0a1e40" fill-opacity="0.28"/>
+  <rect x="108" y="86" width="284" height="340" rx="30" fill="#faf8f2"/>
+  <rect x="138" y="116" width="147" height="22" rx="11" fill="#1d5fa7"/>
+  <rect x="305" y="116" width="57" height="22" rx="11" fill="#d6e4f5"/>
+  <g fill="#b0bac6">
+    <rect x="138" y="171" width="68" height="14" rx="7"/>
+    <rect x="138" y="236" width="68" height="14" rx="7"/>
+    <rect x="138" y="301" width="68" height="14" rx="7"/>
+  </g>
+  <g stroke="#aab5c2" stroke-width="4" fill="none">
+    <circle cx="236" cy="178" r="11"/><circle cx="304" cy="178" r="11"/><circle cx="338" cy="178" r="11"/>
+    <circle cx="236" cy="243" r="11"/><circle cx="270" cy="243" r="11"/><circle cx="338" cy="243" r="11"/>
+    <circle cx="270" cy="308" r="11"/><circle cx="304" cy="308" r="11"/><circle cx="338" cy="308" r="11"/>
+  </g>
+  <circle cx="270" cy="178" r="11" fill="#158252"/>
+  <circle cx="304" cy="243" r="11" fill="#158252"/>
+  <circle cx="236" cy="308" r="11" fill="#1d5fa7"/>
+  <rect x="138" y="363" width="142" height="11" rx="5.5" fill="#d0d6de"/>
+  <rect x="138" y="387" width="102" height="11" rx="5.5" fill="#e0e4ea"/>
+  <circle cx="366" cy="374" r="66" fill="#faf8f2"/>
+  <circle cx="366" cy="374" r="59" fill="#158754"/>
+  <path d="M339 375 L359 396 L396 353" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

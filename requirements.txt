@@ -1,0 +1,3 @@
+# Core runtime requires Python 3.10+ standard library ONLY (zero third-party dependencies).
+# Optional enhancements (QR code SVG in Settings / neural listening audio TTS) are listed in:
+#   requirements-optional.txt

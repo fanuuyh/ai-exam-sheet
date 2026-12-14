@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbot.local/schemas/exam.v1.schema.json",
+  "title": "OpenBot Unified Exam Protocol v1.0",
+  "description": "统一试卷协议：覆盖听力、阅读、单选、多选、判断、填空、简答与数学演算，严格区分作答期展示数据与交卷后批改/解析/原文定位数据。",
+  "type": "object",
+  "required": ["schemaVersion", "examId", "title", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0",
+      "description": "协议版本号，当前固定为 1.0"
+    },
+    "examId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._-]+$",
+      "description": "试卷唯一标识，用于本地进度保存、状态同步与回传文件名"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "试卷主标题"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "副标题、套卷来源或练习目标"
+    },
+    "subject": {
+      "type": "string",
+      "description": "学科标识，如 english / math / physics / politics / general"
+    },
+    "createdAt": {
+      "type": "string",
+      "description": "ISO 8601 出卷时间"
+    },
+    "source": {
+      "type": "object",
+      "description": "题目出处与答案键来源（如真题年份、核对来源）",
+      "properties": {
+        "origin": { "type": "string" },
+        "answerKeyVerifiedBy": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "examRules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "卷首做题规矩与提示（例如听力播放规则、手写草稿说明）"
+    },
+    "timeLimitSec": {
+      "type": ["integer", "null"],
+      "minimum": 60,
+      "description": "建议作答时长（秒）；null 表示仅正计时不倒计时"
+    },
+    "gradingPolicy": {
+      "type": "object",
+      "description": "统一批改规则",
+      "properties": {
+        "revealMode": {
+          "type": "string",
+          "const": "after_submit",
+          "default": "after_submit",
+          "description": "强制约定：作答期只记录不判对错，仅交卷后统一判分、标红绿、展开解析与原文定位"
+        },
+        "partialCreditMultiChoice": {
+          "type": "boolean",
+          "default": true,
+          "description": "多选题少选且无错选时是否按比例给分（默认 true，给 50%）"
+        },
+        "blankDefaultNormalize": {
+          "type": "object",
+          "properties": {
+            "trim": { "type": "boolean", "default": true },
+            "caseInsensitive": { "type": "boolean", "default": true },
+            "collapseSpaces": { "type": "boolean", "default": true },
+            "fullWidthToHalfWidth": { "type": "boolean", "default": true }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "errorCauseOptions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "交卷后提供给用户的错因快捷归因标签，回传 Agent 用于针对性错题讲评"
+    },
+    "materials": {
+      "type": "array",
+      "description": "可复用的阅读文章、听力音频/原文、背景材料或图表",
+      "items": { "$ref": "#/$defs/material" }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "大题分组，同时驱动左侧题号网格分组与分段统计",
+      "items": { "$ref": "#/$defs/section" }
+    }
+  },
+  "$defs": {
+    "material": {
+      "type": "object",
+      "required": ["id", "kind", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["reading", "listening", "reference", "figure"]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "instructions": { "type": "string" },
+        "hideTextUntilSubmit": {
+          "type": "boolean",
+          "default": false,
+          "description": "为 true 时（如听力原文），作答期完全隐藏正文防止泄题，交卷后自动解锁用于原文定位与精听"
+        },
+        "audio": {
+          "type": "object",
+          "required": ["src"],
+          "additionalProperties": false,
+          "properties": {
+            "src": { "type": "string", "description": "相对路径（如 /media/xxx.wav）或绝对/data URL" },
+            "durationSec": { "type": "number", "minimum": 0 },
+            "maxPlays": {
+              "type": ["integer", "null"],
+              "minimum": 1,
+              "description": "作答期播放次数限制（如 1 模拟考场只播一遍），交卷后自动解除"
+            },
+            "label": { "type": "string" }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "description": "分段分句结构，用于交卷后按 anchorId 精确高亮原文定位，以及听力时间戳跳转",
+          "items": {
+            "type": "object",
+            "required": ["blockId", "sentences"],
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "type": "string" },
+              "label": { "type": "string" },
+              "speaker": { "type": "string" },
+              "startSec": { "type": "number", "minimum": 0 },
+              "endSec": { "type": "number", "minimum": 0 },
+              "sentences": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["anchorId", "text"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "anchorId": { "type": "string", "minLength": 1 },
+                    "text": { "type": "string" },
+                    "startSec": { "type": "number", "minimum": 0 },
+                    "endSec": { "type": "number", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/figure" }
+        }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "caption": { "type": "string" },
+        "alt": { "type": "string" },
+        "src": { "type": "string", "description": "图片路径或 data URL" },
+        "svg": { "type": "string", "description": "纯矢量 SVG 图形（渲染时经安全白名单清洗，保证高分屏清晰）" }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "title", "questions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "defaultScore": { "type": "number", "minimum": 0 },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/question" }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "number", "type", "score", "stem", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "number": {
+          "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "string", "minLength": 1 }],
+          "description": "展示题号（如 1、2 或 4(1)）"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["single_choice", "multiple_choice", "true_false", "fill_blank", "short_answer"]
+        },
+        "score": { "type": "number", "minimum": 0 },
+        "materialId": { "type": ["string", "null"], "description": "关联材料 ID，无材料时为 null" },
+        "stem": {
+          "type": "string",
+          "minLength": 1,
+          "description": "题干文本；填空题可用 {{blank:0}}、{{blank:1}} 标记行内空格位置"
+        },
+        "figure": { "$ref": "#/$defs/figure" },
+        "options": {
+          "type": "array",
+          "description": "single_choice / multiple_choice / true_false 的选项列表",
+          "items": {
+            "type": "object",
+            "required": ["key", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "blanks": {
+          "type": "array",
+          "description": "fill_blank 的每个空位定义与可接受答案",
+          "items": {
+            "type": "object",
+            "required": ["index", "accept"],
+            "additionalProperties": false,
+            "properties": {
+              "index": { "type": "integer", "minimum": 0 },
+              "label": { "type": "string" },
+              "placeholder": { "type": "string" },
+              "inputMode": {
+                "type": "string",
+                "enum": ["text", "decimal", "numeric"],
+                "default": "text"
+              },
+              "accept": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" }
+              },
+              "numericTolerance": { "type": "number", "minimum": 0 },
+              "regex": { "type": ["string", "null"] },
+              "normalize": {
+                "type": "object",
+                "properties": {
+                  "trim": { "type": "boolean" },
+                  "caseInsensitive": { "type": "boolean" },
+                  "collapseSpaces": { "type": "boolean" },
+                  "fullWidthToHalfWidth": { "type": "boolean" }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "allowHandwritingDraft": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否在该题下方提供触控笔手写草稿/演算区（支持留稿随摘要回传 Agent）"
+        },
+        "answer": {
+          "type": "object",
+          "description": "标准答案（作答期严格不渲染，仅交卷批改阶段读取）",
+          "properties": {
+            "value": { "type": "string", "description": "单选/判断标准答案键，如 C 或 F" },
+            "values": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "多选标准答案键数组，如 [\"A\", \"B\"]"
+            },
+            "blanks": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "description": "填空标准答案列表（与 blanks[].accept 一致或作为补充）"
+            },
+            "referenceText": { "type": "string", "description": "简答/演算参考答案" },
+            "rubricPoints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "text", "points"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "text": { "type": "string" },
+                  "points": { "type": "number", "minimum": 0 }
+                }
+              },
+              "description": "主观题采分点，交卷后支持自评勾选计分"
+            },
+            "autoGradable": { "type": "boolean", "default": true }
+          },
+          "additionalProperties": false
+        },
+        "analysis": {
+          "type": "object",
+          "description": "交卷后展开的解析与原文定位信息",
+          "properties": {
+            "summary": { "type": "string", "description": "一句话考点与结论" },
+            "detail": { "type": "string", "description": "完整步骤解析" },
+            "distractors": {
+              "type": "object",
+              "additionalProperties": { "type": "string" },
+              "description": "按选项键拆解干扰项设置，如 {\"A\": \"...\"}"
+            },
+            "knowledgeTags": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "evidence": {
+              "type": "array",
+              "description": "原文定位锚点列表，交卷后支持一键高亮原文并跳转听力时间戳",
+              "items": {
+                "type": "object",
+                "required": ["materialId", "anchorIds"],
+                "additionalProperties": false,
+                "properties": {
+                  "materialId": { "type": "string" },
+                  "anchorIds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string" }
+                  },
+                  "quote": { "type": "string" },
+                  "timeRangeSec": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": { "type": "number", "minimum": 0 }
+                  },
+                  "note": { "type": "string" }
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

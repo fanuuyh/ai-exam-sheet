@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "exam-sheet": {
+      "command": "python",
+      "args": [
+        "/path/to/ai-exam-sheet/plugin/exam_mcp_server.py"
+      ],
+      "cwd": "/path/to/ai-exam-sheet",
+      "env": {
+        "EXAM_SHEET_HOST": "0.0.0.0",
+        "EXAM_SHEET_PORT": "18765"
+      }
+    }
+  }
+}

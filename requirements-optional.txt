@@ -1,0 +1,8 @@
+# Optional enhancements (not required for core web answer sheet or MCP server):
+#
+# 1. Built-in Settings QR code SVG (/api/qr.svg) — BSD License
+qrcode>=8.0,<9.0
+#
+# 2. Online neural TTS for listening exam generation — LGPL-3.0 (also needs ffmpeg on PATH)
+#    On Windows without edge-tts/ffmpeg, audio_builder automatically falls back to offline System.Speech.
+edge-tts>=7.0,<8.0

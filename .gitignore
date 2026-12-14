@@ -1,0 +1,54 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments & Node modules
+.venv/
+venv/
+env/
+ENV/
+node_modules/
+
+# Local secrets & personal configs (never commit!)
+.env
+.env.*
+!.env.example
+mcp_config.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs, temporary & archive directories
+*.log
+*.tmp
+*.bak
+*.swp
+tmp/
+_selftest/
+_legacy*/
+
+# Personal study runtime data (keep empty folder placeholders only)
+state/*
+!state/.gitkeep
+submissions/*
+!submissions/.gitkeep
+
+# Generated local LAN QR code images (contain private LAN IP)
+*-qr.png
+*扫码*.png
+
+# Editor & OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
